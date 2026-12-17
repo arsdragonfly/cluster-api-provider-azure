@@ -2364,7 +2364,7 @@ func TestAzureManagedControlPlane_ValidateUpdate(t *testing.T) {
 			wantErr: true,
 		},
 		{
-			name: "AzureManagedControlPlane adminGroupObjectIDs cannot set to empty",
+			name: "AzureManagedControlPlane adminGroupObjectIDs can be set to empty",
 			oldAMCP: &infrav1.AzureManagedControlPlane{
 				Spec: infrav1.AzureManagedControlPlaneSpec{
 					AzureManagedControlPlaneClassSpec: infrav1.AzureManagedControlPlaneClassSpec{
@@ -2389,7 +2389,33 @@ func TestAzureManagedControlPlane_ValidateUpdate(t *testing.T) {
 					},
 				},
 			},
-			wantErr: true,
+			wantErr: false,
+		},
+		{
+			name: "AzureManagedControlPlane with empty adminGroupObjectIDs can be updated",
+			oldAMCP: &infrav1.AzureManagedControlPlane{
+				Spec: infrav1.AzureManagedControlPlaneSpec{
+					AzureManagedControlPlaneClassSpec: infrav1.AzureManagedControlPlaneClassSpec{
+						Version: "v1.18.0",
+						AADProfile: &infrav1.AADProfile{
+							Managed:             true,
+							AdminGroupObjectIDs: []string{},
+						},
+					},
+				},
+			},
+			amcp: &infrav1.AzureManagedControlPlane{
+				Spec: infrav1.AzureManagedControlPlaneSpec{
+					AzureManagedControlPlaneClassSpec: infrav1.AzureManagedControlPlaneClassSpec{
+						Version: "v1.19.0",
+						AADProfile: &infrav1.AADProfile{
+							Managed:             true,
+							AdminGroupObjectIDs: []string{},
+						},
+					},
+				},
+			},
+			wantErr: false,
 		},
 		{
 			name: "AzureManagedControlPlane ManagedAad cannot be disabled",

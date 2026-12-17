@@ -166,18 +166,20 @@ func TestControlPlaneTemplateUpdateWebhook(t *testing.T) {
 			wantErr: true,
 		},
 		{
-			name: "length of AADProfile.AdminGroupObjectIDs cannot be zero",
+			name: "AADProfile.AdminGroupObjectIDs can be empty",
 			oldControlPlaneTemplate: getAzureManagedControlPlaneTemplate(func(cpt *infrav1.AzureManagedControlPlaneTemplate) {
 				cpt.Spec.Template.Spec.AADProfile = &infrav1.AADProfile{
+					Managed:             true,
 					AdminGroupObjectIDs: []string{"foo"},
 				}
 			}),
 			controlPlaneTemplate: getAzureManagedControlPlaneTemplate(func(cpt *infrav1.AzureManagedControlPlaneTemplate) {
 				cpt.Spec.Template.Spec.AADProfile = &infrav1.AADProfile{
+					Managed:             true,
 					AdminGroupObjectIDs: []string{},
 				}
 			}),
-			wantErr: true,
+			wantErr: false,
 		},
 		{
 			name: "azuremanagedcontrolplanetemplate OutboundType is immutable",

@@ -570,13 +570,6 @@ func validateAzureManagedControlPlaneAADProfileUpdateAndLocalAccounts(m *infrav1
 						m.Spec.AADProfile.Managed,
 						"cannot set AADProfile.Managed to false"))
 			}
-			if len(m.Spec.AADProfile.AdminGroupObjectIDs) == 0 {
-				allErrs = append(allErrs,
-					field.Invalid(
-						field.NewPath("spec", "aadProfile", "adminGroupObjectIDs"),
-						m.Spec.AADProfile.AdminGroupObjectIDs,
-						"length of AADProfile.AdminGroupObjectIDs cannot be zero"))
-			}
 		}
 	}
 
